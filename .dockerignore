@@ -1,0 +1,52 @@
+# Environment files (SECURITY: Never include in image)
+.env
+.env.*
+!.env.example
+
+# Git files
+.git
+.gitignore
+
+# Documentation
+*.md
+!README.md
+
+# Node modules (installed during build)
+node_modules
+
+# Development files
+.vscode
+.idea
+
+# Database files (should be mounted as volumes)
+data/*.mmdb
+data/*.tar.gz
+data/metadata.json
+
+# Logs
+*.log
+logs
+
+# Test files
+test
+tests
+*.test.js
+*.spec.js
+
+# CI/CD
+.github
+.gitlab-ci.yml
+
+# Docker files
+docker-compose.yml
+Dockerfile
+.dockerignore
+
+# Scripts for local development
+deploy-to-acr.sh
+scripts/
+
+# Temporary files
+tmp
+temp
+*.tmp

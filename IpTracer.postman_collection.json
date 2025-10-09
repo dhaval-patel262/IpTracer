@@ -1,0 +1,482 @@
+{
+	"info": {
+		"_postman_id": "iptracer-collection",
+		"name": "IpTracer Service",
+		"description": "High-performance IP geolocation lookup service using MaxMind GeoLite2 database and Redis, built with Bun for maximum speed.\n\n## Authentication\n\nAll API endpoints (except `/health` and `/stats`) require an API key. You can provide the API key in three ways:\n\n1. **Query Parameter**: `?access_key=YOUR_API_KEY`\n2. **Header**: `X-API-Key: YOUR_API_KEY`\n3. **Bearer Token**: `Authorization: Bearer YOUR_API_KEY`\n\nConfigure the `API_KEY` and `BASE_URL` variables in the collection variables.",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "IP Lookup",
+			"item": [
+				{
+					"name": "Auto-detect Client IP",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{API_KEY}}",
+								"type": "text",
+								"description": "API Key for authentication"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								""
+							]
+						},
+						"description": "Automatically detects the client's IP address and returns comprehensive geolocation data including:\n- IP version (IPv4/IPv6)\n- Location (city, region, country)\n- Coordinates (latitude, longitude)\n- Timezone and UTC offset\n- Currency and languages\n- Country metadata (population, area, calling code)\n- ASN/ISP information"
+					},
+					"response": [
+						{
+							"name": "Success Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "X-API-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL}}/",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										""
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"ip\": \"103.240.207.9\",\n  \"version\": \"IPv4\",\n  \"city\": \"Ahmedabad\",\n  \"region\": \"Gujarat\",\n  \"region_code\": \"GJ\",\n  \"country\": \"India\",\n  \"country_name\": \"India\",\n  \"country_code\": \"IN\",\n  \"country_code_iso3\": \"IND\",\n  \"country_capital\": \"New Delhi\",\n  \"country_tld\": \".in\",\n  \"continent_code\": \"AS\",\n  \"in_eu\": false,\n  \"postal\": \"380001\",\n  \"latitude\": 23.0276,\n  \"longitude\": 72.5871,\n  \"timezone\": \"Asia/Kolkata\",\n  \"utc_offset\": \"+5:30\",\n  \"country_calling_code\": \"+91\",\n  \"currency\": \"INR\",\n  \"currency_name\": \"Indian Rupee\",\n  \"languages\": \"en-IN,hi,bn,te,mr,ta,ur,gu,kn,ml,or,pa,as,bh,sat,ks,ne,sd,kok,doi,mni,sit,sa,fr,lus,inc\",\n  \"country_area\": 3287590,\n  \"country_population\": 1380004385,\n  \"asn\": \"AS45916\",\n  \"org\": \"Gujarat Telelink Pvt Ltd\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Auto-detect Client IP (Query Param Auth)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/?access_key={{API_KEY}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								""
+							],
+							"query": [
+								{
+									"key": "access_key",
+									"value": "{{API_KEY}}",
+									"description": "API Key for authentication via query parameter"
+								}
+							]
+						},
+						"description": "Same as auto-detect endpoint but uses query parameter authentication instead of header-based authentication."
+					},
+					"response": []
+				},
+				{
+					"name": "Lookup Specific IP (Header Auth)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{API_KEY}}",
+								"type": "text",
+								"description": "API Key for authentication"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/lookup?ip=8.8.8.8",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"lookup"
+							],
+							"query": [
+								{
+									"key": "ip",
+									"value": "8.8.8.8",
+									"description": "IP address to lookup (IPv4 or IPv6)"
+								}
+							]
+						},
+						"description": "Lookup geolocation data for a specific IP address. Returns the same comprehensive data as the auto-detect endpoint.\n\nExamples of IPs to test:\n- 8.8.8.8 (Google DNS)\n- 1.1.1.1 (Cloudflare DNS)\n- 103.240.207.9 (Indian IP)"
+					},
+					"response": [
+						{
+							"name": "Google DNS Example",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "X-API-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL}}/lookup?ip=8.8.8.8",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"lookup"
+									],
+									"query": [
+										{
+											"key": "ip",
+											"value": "8.8.8.8"
+										}
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"ip\": \"8.8.8.8\",\n  \"version\": \"IPv4\",\n  \"city\": \"Mountain View\",\n  \"region\": \"California\",\n  \"region_code\": \"CA\",\n  \"country\": \"United States\",\n  \"country_name\": \"United States\",\n  \"country_code\": \"US\",\n  \"country_code_iso3\": \"USA\",\n  \"country_capital\": \"Washington\",\n  \"country_tld\": \".us\",\n  \"continent_code\": \"NA\",\n  \"in_eu\": false,\n  \"postal\": \"94035\",\n  \"latitude\": 37.386,\n  \"longitude\": -122.0838,\n  \"timezone\": \"America/Los_Angeles\",\n  \"utc_offset\": \"-0700\",\n  \"country_calling_code\": \"+1\",\n  \"currency\": \"USD\",\n  \"currency_name\": \"US Dollar\",\n  \"languages\": \"en-US,es-US,haw,fr\",\n  \"country_area\": 9629091,\n  \"country_population\": 327167434,\n  \"asn\": \"AS15169\",\n  \"org\": \"Google LLC\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Lookup Specific IP (Query Param Auth)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/lookup?ip=1.1.1.1&access_key={{API_KEY}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"lookup"
+							],
+							"query": [
+								{
+									"key": "ip",
+									"value": "1.1.1.1",
+									"description": "IP address to lookup"
+								},
+								{
+									"key": "access_key",
+									"value": "{{API_KEY}}",
+									"description": "API Key for authentication via query parameter"
+								}
+							]
+						},
+						"description": "Same as lookup endpoint but uses query parameter authentication."
+					},
+					"response": []
+				},
+				{
+					"name": "Lookup Specific IP (Bearer Token Auth)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{API_KEY}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/lookup?ip=103.240.207.9",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"lookup"
+							],
+							"query": [
+								{
+									"key": "ip",
+									"value": "103.240.207.9",
+									"description": "IP address to lookup"
+								}
+							]
+						},
+						"description": "Same as lookup endpoint but uses Bearer token authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for IP geolocation lookups. Supports both auto-detection of client IP and specific IP lookups."
+		},
+		{
+			"name": "Service Management",
+			"item": [
+				{
+					"name": "Health Check",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/health",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"health"
+							]
+						},
+						"description": "Check the health status of the service including:\n- Overall service status\n- Redis connection status\n- MaxMind database status\n- Database age information (last download date and age in days)\n\nThis endpoint does not require authentication."
+					},
+					"response": [
+						{
+							"name": "Healthy Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [],
+								"url": {
+									"raw": "{{BASE_URL}}/health",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"health"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"status\": \"healthy\",\n  \"redis\": \"connected\",\n  \"maxmind\": \"loaded\",\n  \"database\": {\n    \"lastDownload\": \"2025-10-08T05:00:00.000Z\",\n    \"ageInDays\": 0,\n    \"message\": \"Last downloaded 0 day(s) ago\"\n  },\n  \"timestamp\": \"2025-10-08T10:30:00.000Z\"\n}"
+						}
+					]
+				},
+				{
+					"name": "Statistics",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/stats",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"stats"
+							]
+						},
+						"description": "Returns Redis database statistics including memory usage, keys, and performance metrics.\n\nThis endpoint does not require authentication."
+					},
+					"response": []
+				},
+				{
+					"name": "Refresh Database",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/refresh",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"refresh"
+							]
+						},
+						"description": "Triggers a fresh download of the MaxMind database and clears the Redis cache.\n\nUse this endpoint to manually update the geolocation database. The service also has automatic updates scheduled daily at midnight.\n\nThis endpoint does not require authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for service health monitoring, statistics, and database management."
+		},
+		{
+			"name": "Usage Tracking",
+			"item": [
+				{
+					"name": "Get Usage Statistics (Header Auth)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-API-Key",
+								"value": "{{API_KEY}}",
+								"type": "text",
+								"description": "API Key for authentication"
+							}
+						],
+						"url": {
+							"raw": "{{BASE_URL}}/usage",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"usage"
+							]
+						},
+						"description": "Returns usage statistics for the authenticated API key including:\n- API key identifier\n- Today's usage count\n- Total usage count\n- Last request timestamp\n- Breakdown by endpoint\n\nRequires authentication."
+					},
+					"response": [
+						{
+							"name": "Usage Statistics Response",
+							"originalRequest": {
+								"method": "GET",
+								"header": [
+									{
+										"key": "X-API-Key",
+										"value": "{{API_KEY}}",
+										"type": "text"
+									}
+								],
+								"url": {
+									"raw": "{{BASE_URL}}/usage",
+									"host": [
+										"{{BASE_URL}}"
+									],
+									"path": [
+										"usage"
+									]
+								}
+							},
+							"status": "OK",
+							"code": 200,
+							"_postman_previewlanguage": "json",
+							"header": [
+								{
+									"key": "Content-Type",
+									"value": "application/json"
+								}
+							],
+							"cookie": [],
+							"body": "{\n  \"apiKey\": \"sk_test_12345\",\n  \"todayUsage\": 150,\n  \"totalUsage\": 1520,\n  \"lastRequest\": \"2025-10-08T12:30:45.123Z\",\n  \"endpointBreakdown\": {\n    \"/lookup\": 140,\n    \"/\": 10\n  }\n}"
+						}
+					]
+				},
+				{
+					"name": "Get Usage Statistics (Query Param Auth)",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/usage?access_key={{API_KEY}}",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"usage"
+							],
+							"query": [
+								{
+									"key": "access_key",
+									"value": "{{API_KEY}}",
+									"description": "API Key for authentication via query parameter"
+								}
+							]
+						},
+						"description": "Same as usage statistics endpoint but uses query parameter authentication."
+					},
+					"response": []
+				},
+				{
+					"name": "Get Usage Statistics (Bearer Token Auth)",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{API_KEY}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{BASE_URL}}/usage",
+							"host": [
+								"{{BASE_URL}}"
+							],
+							"path": [
+								"usage"
+							]
+						},
+						"description": "Same as usage statistics endpoint but uses Bearer token authentication."
+					},
+					"response": []
+				}
+			],
+			"description": "Endpoints for tracking API usage per key with detailed statistics and endpoint breakdown."
+		}
+	],
+	"variable": [
+		{
+			"key": "BASE_URL",
+			"value": "http://localhost:3000",
+			"type": "string"
+		},
+		{
+			"key": "API_KEY",
+			"value": "sk_test_12345",
+			"type": "string"
+		}
+	]
+}

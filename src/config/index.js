@@ -30,7 +30,7 @@ export const config = {
     env: process.env.NODE_ENV || 'development',
   },
   auth: {
-    apiKeys: process.env.API_KEYS ? process.env.API_KEYS.split(',').map(k => k.trim()) : [],
+    apiKeys: process.env.API_KEYS ? process.env.API_KEYS.split(',').map(k => k.trim()).filter(Boolean) : [],
   },
   database: {
     path: process.env.DB_PATH || './data',
@@ -51,5 +51,10 @@ export function validateConfig() {
     throw new Error(
       `Missing required environment variables: ${missing.map(m => m.key).join(', ')}`
     );
+  }
+
+  // Without keys the API is open to everyone, which is only acceptable in development
+  if (config.server.env === 'production' && config.auth.apiKeys.length === 0) {
+    throw new Error('API_KEYS must be set when NODE_ENV is production');
   }
 }

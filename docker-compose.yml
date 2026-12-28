@@ -24,7 +24,7 @@ services:
     environment:
       - MAXMIND_LICENSE_KEY=${MAXMIND_LICENSE_KEY}
       - MAXMIND_ACCOUNT_ID=${MAXMIND_ACCOUNT_ID}
-      - API_KEYS=${API_KEYS:-sk_test_12345}
+      - "API_KEYS=${API_KEYS:?Set API_KEYS to your own key, e.g. from openssl rand -hex 24}"
       # Local Redis Configuration
       - REDIS_HOST=redis
       - REDIS_PORT=6379

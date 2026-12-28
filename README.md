@@ -26,8 +26,10 @@ All API endpoints (except `/health` and `/stats`) require an API key. You can pr
 
 **Configure API Keys** in `.env`:
 ```env
-API_KEYS=sk_test_12345,sk_prod_67890
+API_KEYS=your_api_key,another_api_key
 ```
+
+Use your own random keys, for example from `openssl rand -hex 24`. Docker Compose and production mode refuse to start without one.
 
 ## API Endpoints
 
@@ -202,7 +204,7 @@ curl -H "X-API-Key: YOUR_API_KEY" http://localhost:3000/usage
 **Response:**
 ```json
 {
-  "apiKey": "sk_test_12345",
+  "apiKey": "your_api_key",
   "todayUsage": 150,
   "totalUsage": 1520,
   "lastRequest": "2025-10-08T12:30:45.123Z",
@@ -326,7 +328,7 @@ Forwarding: https://abc123.ngrok-free.app -> http://localhost:3000
 
 ```bash
 # Replace with your ngrok URL
-curl "https://abc123.ngrok-free.app/lookup?ip=8.8.8.8&access_key=sk_test_12345"
+curl "https://abc123.ngrok-free.app/lookup?ip=8.8.8.8&access_key=your_api_key"
 ```
 
 **Note**: The ngrok URL changes each time you restart ngrok. For a permanent URL, consider:
@@ -344,7 +346,7 @@ Docker Compose will automatically start both Redis and the application:
 # Set required environment variables
 export MAXMIND_LICENSE_KEY=your_key
 export MAXMIND_ACCOUNT_ID=your_id
-export API_KEYS=sk_test_12345,sk_prod_67890
+export API_KEYS=$(openssl rand -hex 24)   # save this key, clients need it
 
 # Start services (Redis + App)
 docker-compose up -d
@@ -374,7 +376,8 @@ docker run -d \
   -e MAXMIND_ACCOUNT_ID=your_id \
   -e REDIS_HOST=host.docker.internal \
   -e REDIS_PORT=6379 \
-  -e API_KEYS=sk_test_12345 \
+  -e NODE_ENV=production \
+  -e API_KEYS=your_api_key \
   iptracer
 
 # Run with custom Redis host
@@ -385,7 +388,8 @@ docker run -d \
   -e REDIS_HOST=redis.example.com \
   -e REDIS_PORT=6379 \
   -e REDIS_PASSWORD=your_password \
-  -e API_KEYS=sk_test_12345 \
+  -e NODE_ENV=production \
+  -e API_KEYS=your_api_key \
   iptracer
 ```
 
@@ -480,7 +484,7 @@ The service automatically extracts client IP from these headers (in priority ord
 | `REDIS_PASSWORD` | No | - | Redis password (optional for local) |
 | `REDIS_DB` | No | 0 | Redis database number |
 | `CACHE_KEY_PREFIX` | No | iptracer: | Redis key prefix |
-| `API_KEYS` | No | - | Comma-separated API keys for auth |
+| `API_KEYS` | In production and Docker Compose | - | Comma-separated API keys for auth |
 | `PORT` | No | 3000 | Server port |
 | `NODE_ENV` | No | development | Environment (development/production) |
 | `DB_PATH` | No | ./data | Database storage path |
@@ -589,7 +593,7 @@ Return cached data → Query MaxMind MMDB
 
 ## License
 
-MIT
+[MIT](LICENSE)
 
 ## Credits
 

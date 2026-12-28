@@ -403,7 +403,7 @@
 								}
 							],
 							"cookie": [],
-							"body": "{\n  \"apiKey\": \"sk_test_12345\",\n  \"todayUsage\": 150,\n  \"totalUsage\": 1520,\n  \"lastRequest\": \"2025-10-08T12:30:45.123Z\",\n  \"endpointBreakdown\": {\n    \"/lookup\": 140,\n    \"/\": 10\n  }\n}"
+							"body": "{\n  \"apiKey\": \"your_api_key\",\n  \"todayUsage\": 150,\n  \"totalUsage\": 1520,\n  \"lastRequest\": \"2025-10-08T12:30:45.123Z\",\n  \"endpointBreakdown\": {\n    \"/lookup\": 140,\n    \"/\": 10\n  }\n}"
 						}
 					]
 				},
@@ -475,7 +475,7 @@
 		},
 		{
 			"key": "API_KEY",
-			"value": "sk_test_12345",
+			"value": "your_api_key",
 			"type": "string"
 		}
 	]
